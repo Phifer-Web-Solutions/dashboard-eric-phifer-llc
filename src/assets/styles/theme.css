@@ -1,0 +1,36 @@
+/* Font imports — scaffolder injects @import statements above :root */
+
+:root {
+  --color-primary: #f59e0b;
+  --color-secondary: #1c1917;
+  --color-accent: #22d3ee;
+  --color-bg: #ffffff;
+  --color-surface: #f9f7f4;
+  --color-text: #1f2937;
+  --color-text-secondary: #4b5563;
+  --color-text-inverse: #ffffff;
+  --color-border: #e6e3e0;
+  --color-sidebar-bg: #3b2602;
+  --color-sidebar-text: #e5e7eb;
+  --color-sidebar-hover: #583904;
+  --color-sidebar-active: #dd8e09;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --border-radius: 0;
+}
+
+[data-theme="dark"] {
+  --color-primary: #f7b13c;
+  --color-secondary: #38322e;
+  --color-accent: #51dcf2;
+  --color-bg: #181c26;
+  --color-surface: #282e35;
+  --color-text: #f3f4f6;
+  --color-text-secondary: #d1d5db;
+  --color-text-inverse: #111827;
+  --color-border: #46484b;
+  --color-sidebar-bg: #271902;
+  --color-sidebar-text: #d1d5db;
+  --color-sidebar-hover: #452c03;
+  --color-sidebar-active: #f7b13c;
+}

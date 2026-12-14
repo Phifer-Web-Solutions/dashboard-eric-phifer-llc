@@ -4,7 +4,10 @@ import { createHead } from '@unhead/vue';
 import { createAuth0 } from '@auth0/auth0-vue';
 import App from './App.vue';
 import router from './router';
+import { startMonitoring } from './monitoring';
 import './assets/styles/main.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/inter/wght.css';
 
 const app = createApp(App);
 const pinia = createPinia();
@@ -20,7 +23,12 @@ app.use(
     authorizationParams: {
       redirect_uri: window.location.origin,
     },
+    // Survive a refresh (and third-party cookie blocking), so fetching the ID
+    // token for function calls doesn't bounce the user to login.
+    cacheLocation: 'localstorage',
+    useRefreshTokens: true,
   })
 );
 
 app.mount('#app');
+startMonitoring(app, router);

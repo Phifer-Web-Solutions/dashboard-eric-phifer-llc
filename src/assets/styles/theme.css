@@ -1,4 +1,4 @@
-/* Font imports — scaffolder injects @import statements above :root */
+/* Fonts: the scaffolder sets the stacks below; the site self-hosts them (index.html), the dashboard imports @fontsource packages (main.ts) */
 
 :root {
   --color-primary: #f59e0b;
@@ -9,14 +9,23 @@
   --color-text: #1f2937;
   --color-text-secondary: #4b5563;
   --color-text-inverse: #ffffff;
+  /* Text on the brand color, in both themes. Not text-inverse, which flips with the theme. */
+  --color-on-primary: #111827;
   --color-border: #e6e3e0;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.05);
   --color-sidebar-bg: #3b2602;
   --color-sidebar-text: #e5e7eb;
   --color-sidebar-hover: #583904;
   --color-sidebar-active: #dd8e09;
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', sans-serif;
   --border-radius: 0;
+
+  /* Trend and notice text: AA as small text on the card surface. */
+  --color-up: #15803d;
+  --color-down: #b91c1c;
+  --color-warn: #92400e;
+  --color-info: #4338ca;
 }
 
 [data-theme="dark"] {
@@ -28,9 +37,16 @@
   --color-text: #f3f4f6;
   --color-text-secondary: #d1d5db;
   --color-text-inverse: #111827;
+  --color-on-primary: #111827;
   --color-border: #46484b;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
   --color-sidebar-bg: #271902;
   --color-sidebar-text: #d1d5db;
   --color-sidebar-hover: #452c03;
   --color-sidebar-active: #f7b13c;
+
+  --color-up: #4ade80;
+  --color-down: #f87171;
+  --color-warn: #fbbf24;
+  --color-info: #a5b4fc;
 }

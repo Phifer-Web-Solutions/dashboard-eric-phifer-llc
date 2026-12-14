@@ -8,10 +8,10 @@ import { RouterLink, useRoute } from 'vue-router';
 import { useAuth0 } from '@auth0/auth0-vue';
 import {
   LayoutDashboard,
+  FileBarChart,
+  Inbox,
   BarChart3,
-  ClipboardList,
-  MessageSquare,
-  CreditCard,
+  HelpCircle,
   UserCircle,
   LogOut,
   Sun,
@@ -27,7 +27,8 @@ const emit = defineEmits<{ (e: 'toggle-mobile'): void }>();
 const route = useRoute();
 const { user, logout } = useAuth0();
 const collapsed = ref(false);
-const darkMode = ref(false);
+// public/theme.js has already set the theme before the app loaded; start from it
+const darkMode = ref(document.documentElement.getAttribute('data-theme') === 'dark');
 
 function doLogout() {
   logout({ logoutParams: { returnTo: window.location.origin } });
@@ -35,17 +36,23 @@ function doLogout() {
 
 function toggleDarkMode() {
   darkMode.value = !darkMode.value;
-  document.documentElement.setAttribute('data-theme', darkMode.value ? 'dark' : 'light');
+  const theme = darkMode.value ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Storage blocked (some private modes): the choice lasts for this visit.
+  }
 }
 
 interface NavItem { to: string; label: string; icon: unknown }
 
 const navItems: NavItem[] = [
-    { to: '/', label: 'Overview', icon: LayoutDashboard },
+  { to: '/', label: 'Overview', icon: LayoutDashboard },
+  { to: '/reports', label: 'Monthly Reports', icon: FileBarChart },
+  { to: '/submissions', label: 'Submissions', icon: Inbox },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/content-kit', label: 'Content Kit', icon: ClipboardList },
-  { to: '/support', label: 'Contact & Support', icon: MessageSquare },
-  { to: '/billing', label: 'Billing', icon: CreditCard },
+  { to: '/help', label: 'Help', icon: HelpCircle },
 ];
 </script>
 
